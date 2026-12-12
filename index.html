@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notre maison</title>
+<meta name="theme-color" content="#0a4541">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notre maison">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f1e6,#111a19);--ink:light-dark(#1d2321,#efe8dc);--card:light-dark(#fffaf2,#1a2423);--soft:light-dark(#e9e0cf,#273331);--mut:light-dark(#5b615b,#a9aca2);--teal:#0e5c57;--teal2:#0a4541;--acc:#e0592a;--ok:light-dark(#2f7d4f,#6fc394)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+.ar{font-family:Amiri,serif;direction:rtl}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--acc);color:#fff;font-weight:500}
+input,select{min-height:44px;border:1.5px solid var(--soft);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lead{color:var(--mut);margin:0 0 18px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--teal2);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:16px}
+header h1{font-size:clamp(28px,5vw,40px);display:flex;gap:12px;align-items:baseline}
+header h1 .ar{font-size:.85em;color:#ffd7c4}
+.who{display:flex;gap:8px;align-items:center}
+.who select{width:170px;background:var(--teal);border-color:#ffffff40;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--teal2);border-top:1px solid #ffffff22}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#ffffffcc;text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent;font-weight:500}
+nav a[aria-current=page]{color:#fff;border-color:var(--acc)}
+#off{background:var(--acc);color:#fff;padding:10px 18px;text-align:center}
+</style>
+<header><div class="wrap">
+  <h1>Notre maison <span class="ar">بيتنا</span></h1>
+  <label class="who"><span>Je suis</span><select id="nom"><option value="">Choisis…</option></select></label>
+</div></header>
+<nav aria-label="Rubriques"><div class="wrap">
+  <a href="#prieres">Prières</a><a href="#devoirs">Devoirs</a><a href="#a-faire">À faire</a><a href="#progres">Coran, arabe & IA</a><a href="#jeux">Jeux</a><a href="#discussion">Discussion</a>
+</div></nav>
+<div id="off" hidden>Pas de connexion Internet : les changements arriveront dès le retour du réseau.</div>
+<style>
+#login{position:fixed;inset:0;z-index:20;background:var(--teal2);display:grid;place-items:center;padding:20px}
+#login form{background:var(--card);color:var(--ink);border-radius:18px;padding:26px;width:min(100%,400px);display:grid;gap:12px}
+#login h2 .ar{color:var(--acc)}#lerr{color:var(--acc);margin:0;min-height:1.5em}
+footer{text-align:center;padding:20px 18px 40px;color:var(--mut);font-size:14px}
+footer button{background:transparent;color:var(--mut);text-decoration:underline;padding:0 8px}
+</style>
+<div id="login" hidden><form id="lf">
+  <h2>Notre maison <span class="ar">بيتنا</span></h2>
+  <p class="note" style="margin:0">Connexion de la famille. Demande à Papa de se connecter la première fois.</p>
+  <input type="email" id="le" required autocomplete="username" placeholder="Adresse e-mail" aria-label="Adresse e-mail">
+  <input type="password" id="lp" required autocomplete="current-password" placeholder="Mot de passe" aria-label="Mot de passe">
+  <button>Se connecter</button><p id="lerr" role="alert"></p>
+</form></div>
+
+<main>
+
+<style>
+#prieres .hero{background:var(--teal);color:#fff;padding:28px 0 34px}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+.hero .date{opacity:.85}
+.next{font-size:15px;opacity:.85}
+.next b{display:block;font-size:clamp(40px,8vw,64px);line-height:1;margin:4px 0;font-weight:700;opacity:1}
+.next .ar{font-size:clamp(30px,5vw,44px);color:#ffd7c4}
+.cd{font-size:20px;color:#ffd7c4}
+.day{position:relative;height:110px;margin-top:26px}
+.day .bar{position:absolute;left:0;right:0;top:50px;height:10px;border-radius:5px;background:linear-gradient(90deg,#082f2c 0%,#2c7d77 25%,#7fc6bd 50%,#2c7d77 75%,#082f2c 100%)}
+.day .pt{position:absolute;top:44px;width:2px;height:22px;background:#fff;transform:translateX(-1px)}
+.day .pt span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;text-align:center;line-height:1.2}
+.day .pt.up span{bottom:26px}.day .pt.dn span{top:26px}
+.day .now{position:absolute;top:36px;width:4px;height:38px;border-radius:2px;background:var(--acc);transform:translateX(-2px)}
+.grid6{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.pc{background:var(--card);border-radius:14px;padding:14px 16px;border:1.5px solid var(--soft)}
+.pc.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.pc .t{font-size:28px;font-weight:700}
+.pc .ar{font-size:22px;color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-bottom:30px}
+.opts label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.wa{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:10px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:500}
+.hero .wa{margin-top:14px}
+.ven{background:light-dark(#fde3d6,#3a2a22);border-left:6px solid var(--acc);border-radius:14px;padding:16px 18px;margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ven b{font-size:20px;display:block}.ven .ar{font-size:24px}
+</style>
+<section id="prieres">
+  <div class="hero"><div class="wrap">
+    <div class="top">
+      <div class="next" id="next">Prochaine prière<b>—</b></div>
+      <div class="date"><div id="dfr"></div><div class="ar" id="dhij"></div></div>
+    </div>
+    <div class="day" id="day" aria-hidden="true"></div>
+    <a class="wa" id="wa-pr" href="#" target="_blank" rel="noopener">Envoyer les horaires sur WhatsApp</a>
+  </div></div>
+  <div class="wrap">
+    <div class="ven" id="ven"></div>
+    <div class="grid6" id="pgrid"></div>
+    <div class="opts">
+      <label>Ville<select id="ville"></select></label>
+      <label>Méthode de calcul<select id="meth"></select></label>
+      <p class="note">Horaires calculés selon la position du soleil. Ils peuvent différer de quelques minutes de ceux de ta mosquée : vérifie avec elle.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.page{padding:28px 0 40px}
+.add{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;margin-bottom:18px}
+@media(max-width:640px){.add{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.add input[name=titre]{grid-column:1/-1}.add button{grid-column:1/-1}}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;background:var(--card);border:1.5px solid var(--soft);border-radius:14px;padding:8px 8px 8px 14px}
+.list label{display:flex;gap:12px;align-items:center;min-height:36px;cursor:pointer}
+.list input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--teal);flex:none}
+.list small{grid-column:1;color:var(--mut);padding-left:36px}
+.list small .late{color:var(--acc);font-weight:500}
+.list .acts{grid-row:1/3;grid-column:2;display:flex;align-items:center}
+.list .wa2{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:#1f9d55;text-decoration:none;font-weight:700;font-size:13px}
+.list .del{background:transparent;color:var(--mut);font-size:24px;padding:0 12px}
+.list li.done span{text-decoration:line-through;color:var(--mut)}
+.list li.empty{display:block;text-align:center;color:var(--mut);padding:22px;border-style:dashed}
+</style>
+<section id="devoirs" hidden><div class="wrap page">
+  <h2>Devoirs</h2>
+  <p class="lead">Note les devoirs de chacun. Coche quand c'est fini.</p>
+  <form class="add" data-type="devoir">
+    <input name="titre" placeholder="Ex. : maths, exercice 4 page 52" required aria-label="Devoir">
+    <input name="pour" list="noms" placeholder="Pour qui ?" aria-label="Pour qui">
+    <input name="date" type="date" aria-label="Pour quel jour">
+    <button>Ajouter</button>
+  </form>
+  <ul class="list" id="l-devoir"><li class="empty">Chargement…</li></ul>
+</div></section>
+
+<section id="a-faire" hidden><div class="wrap page">
+  <h2>Choses à faire</h2>
+  <p class="lead">Courses, rangement, rendez-vous… tout ce que la famille doit faire.</p>
+  <form class="add" data-type="todo">
+    <input name="titre" placeholder="Ex. : ranger la chambre" required aria-label="Chose à faire">
+    <input name="pour" list="noms" placeholder="Qui s'en occupe ?" aria-label="Qui s'en occupe">
+    <input name="date" type="date" aria-label="Pour quel jour">
+    <button>Ajouter</button>
+  </form>
+  <ul class="list" id="l-todo"><li class="empty">Chargement…</li></ul>
+</div></section>
+<datalist id="noms"></datalist>
+
+<style>
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:6px 0 26px}
+.today div{background:var(--teal);color:#fff;border-radius:14px;padding:16px}
+.today small{opacity:.8;display:block}
+.today b{font-size:22px;display:block;line-height:1.2;margin-top:4px}
+.today .ar{color:#ffd7c4;font-size:20px}
+.track{margin-bottom:30px}
+.track header{background:none;color:inherit;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.track h3{font-size:24px}
+.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:4px 0 12px}
+.meter i{display:block;height:100%;background:var(--ok)}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--soft);border-radius:12px;padding:8px 12px;font-weight:400;min-height:52px}
+.it .ar{font-size:19px;color:var(--mut)}
+.it em{font-style:normal;font-size:13px;border-radius:20px;padding:2px 9px;background:var(--soft);white-space:nowrap}
+.it[data-e="1"]{border-color:var(--acc)}.it[data-e="1"] em{background:var(--acc);color:#fff}
+.it[data-e="2"]{border-color:var(--ok)}.it[data-e="2"] em{background:var(--ok);color:#fff}
+.it span{display:grid;line-height:1.25}
+</style>
+<section id="progres" hidden><div class="wrap page">
+  <h2>Coran, arabe & IA</h2>
+  <p class="lead">Progression de <b id="pqui">toi</b>. Touche une case pour passer de « à apprendre » à « en cours » puis « acquis ».</p>
+  <div class="today" id="today"></div>
+
+  <div class="track">
+    <header><h3>Coran : Juz' 'Amma</h3>
+      <label class="note">Rythme <select id="rythme"><option value="2">2 versets / jour</option><option value="3">3 versets / jour</option><option value="5">5 versets / jour</option><option value="8">8 versets / jour</option></select></label></header>
+    <div class="note" id="cstat"></div><div class="meter"><i id="cm"></i></div>
+    <div class="items" id="coran"></div>
+    <p class="note">Révise chaque jour un peu de ce que tu sais déjà, et récite devant ton papa ou ton professeur pour qu'il corrige ta prononciation.</p>
+  </div>
+  <div class="track">
+    <header><h3>Arabe</h3></header>
+    <div class="note" id="astat"></div><div class="meter"><i id="am"></i></div>
+    <div class="items" id="arabe"></div>
+  </div>
+  <div class="track">
+    <header><h3>IA & Claude</h3></header>
+    <div class="note" id="istat"></div><div class="meter"><i id="im"></i></div>
+    <div class="items" id="ia"></div>
+  </div>
+</div></section>
+
+<style>
+.gset,.gplay{background:var(--card);border:1.5px solid var(--soft);border-radius:16px;padding:18px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips button{background:var(--soft);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--teal);color:#fff}
+.grow{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.grow label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.turn{font-size:15px;color:var(--mut)}.turn b{color:var(--acc);font-size:22px}
+.q{font-size:clamp(22px,3.5vw,28px);font-weight:500;margin:8px 0 16px;line-height:1.25}
+.ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.ch button{background:var(--soft);color:var(--ink);min-height:56px;text-align:left;font-size:18px}
+.ch button.ok{background:var(--ok);color:#fff}.ch button.ko{background:var(--acc);color:#fff}
+.expl{margin:14px 0 0;color:var(--mut)}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sc span{background:var(--soft);border-radius:20px;padding:4px 12px}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.board li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--soft);border-radius:12px;padding:10px 14px}
+.board li b:last-child{font-size:20px;color:var(--teal)}
+</style>
+<section id="jeux" hidden><div class="wrap page">
+  <h2>Jeux en famille</h2>
+  <p class="lead">Un quiz chacun son tour : choisis les joueurs, le thème et le niveau. Chaque bonne réponse rapporte un point.</p>
+  <div class="gset" id="gset">
+    <div class="note">Joueurs (2 ou plus, ou tout seul pour t'entraîner)</div>
+    <div class="chips" id="gplayers"></div>
+    <div class="grow">
+      <label>Thème<select id="gtheme"><option>Maths</option><option>Arabe</option><option>Coran et islam</option><option>Français</option><option>Culture générale</option><option>Sciences</option></select></label>
+      <label>Niveau (maths)<select id="glevel"><option value="facile">Facile (CP–CE2)</option><option value="moyen" selected>Moyen (CM1–6e)</option><option value="difficile">Difficile (collège)</option></select></label>
+      <label>Questions<select id="gnb"><option>5</option><option selected>8</option><option>10</option></select></label>
+      <button type="button" id="gstart">Jouer</button>
+    </div>
+  </div>
+  <div class="gplay" id="gplay" hidden></div>
+  <h3 style="font-size:22px;margin:24px 0 10px">Classement de la famille</h3>
+  <ul class="board" id="board"><li><span></span><span class="note">Pas encore de points. Jouez une partie !</span><b></b></li></ul>
+</div></section>
+
+<style>
+.chat{display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(70vh,640px);background:var(--card);border:1.5px solid var(--soft);border-radius:16px;overflow:hidden}
+#msgs{list-style:none;margin:0;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+#msgs li{max-width:80%;background:var(--soft);border-radius:14px 14px 14px 4px;padding:8px 12px;align-self:flex-start}
+#msgs li.me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:14px 14px 4px 14px}
+#msgs li.bot{background:light-dark(#fde3d6,#3a2a22);border:1.5px solid var(--acc)}
+#msgs li b{font-size:13px;display:block}
+#msgs li p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#msgs li time{font-size:12px;opacity:.7}
+#msgs li.empty{align-self:center;background:none;color:var(--mut);text-align:center;max-width:none}
+.send{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px;border-top:1.5px solid var(--soft)}
+.send .bot{background:var(--teal)}
+@media(max-width:560px){.send{grid-template-columns:minmax(0,1fr) auto}.send input{grid-column:1/-1}}
+</style>
+<section id="discussion" hidden><div class="wrap page">
+  <h2>Discussion de famille</h2>
+  <p class="lead">Écris à toute la famille. Les messages restent dans la famille.</p>
+  <div class="chat">
+    <ul id="msgs"><li class="empty">Chargement…</li></ul>
+    <form class="send" id="send">
+      <input id="txt" placeholder="Écris un message…" autocomplete="off" aria-label="Message">
+      <button>Envoyer</button>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer>Notre maison · <button type="button" id="logout">Se déconnecter</button></footer>
+
+<style>
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;z-index:9;max-width:calc(100% - 24px)}
+#toast button{min-height:36px}
+</style>
+<div id="toast" hidden><span></span><button type="button">Annuler</button></div>
+
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {getFirestore,collection,doc,setDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parseYmd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+let DB=null,TACHES=[],MSG=[],PROG={},tasksLoaded=false,msgLoaded=false;
+
+/* ---------- prénom ---------- */
+const FAMILLE=['Adam','Amine','Aymen','Alyah','Maman','Papa','Grand-père Saad'];
+const nomIn=$('#nom');nomIn.insertAdjacentHTML('beforeend',FAMILLE.map(n=>`<option>${n}</option>`).join(''));
+nomIn.value=FAMILLE.includes(ls.get('nom',''))?ls.get('nom',''):'';
+const me=()=>nomIn.value||'Moi';
+nomIn.addEventListener('change',()=>{ls.set('nom',nomIn.value);renderProg();renderMsg();updateNames()});
+const waLink=t=>'https://wa.me/?text='+encodeURIComponent(t);
+
+/* ---------- onglets ---------- */
+const TABS=['prieres','devoirs','a-faire','progres','jeux','discussion'];
+function show(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'prieres';
+  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!==t;
+  for(const a of document.querySelectorAll('nav a'))a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false');
+  if(t==='discussion'){const m=$('#msgs');m.scrollTop=m.scrollHeight}
+  scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+
+/* ---------- toast ---------- */
+let toastT,toastUndo;
+function toast(msg,undo){const t=$('#toast');t.querySelector('span').textContent=msg;t.querySelector('button').hidden=!undo;toastUndo=undo;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,5000)}
+$('#toast button').addEventListener('click',()=>{toastUndo&&toastUndo();$('#toast').hidden=true});
+
+/* ---------- prières ---------- */
+const VILLES=[['Tunis',36.8065,10.1815],['Sfax',34.7406,10.7603],['Sousse',35.8256,10.6084],['Bizerte',37.2744,9.8739],['Nabeul',36.4561,10.7376],['Paris',48.8566,2.3522],['Lyon',45.764,4.8357],['Marseille',43.2965,5.3698]];
+const METH=[['Tunisie (18° / 18°)',18,18],['Ligue islamique mondiale (18° / 17°)',18,17],['France UOIF (12° / 12°)',12,12]];
+const PR=[['Fajr','الفجر'],['Lever du soleil','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+const villeS=$('#ville'),methS=$('#meth');
+villeS.innerHTML=VILLES.map((v,i)=>`<option value="${i}">${v[0]}</option>`).join('');
+methS.innerHTML=METH.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
+villeS.value=ls.get('ville','0');methS.value=ls.get('meth','0');
+villeS.addEventListener('change',()=>{ls.set('ville',villeS.value);if(+villeS.value>=5&&methS.value==='0'){methS.value='2';ls.set('meth','2')}drawPrayers()});
+methS.addEventListener('change',()=>{ls.set('meth',methS.value);drawPrayers()});
+
+const R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),fix=(a,b)=>a-b*Math.floor(a/b);
+function prayerTimes(date,lat,lng,fa,ia){
+  let y=date.getFullYear(),m=date.getMonth()+1;const d=date.getDate();
+  const tz=-new Date(y,m-1,d,12).getTimezoneOffset()/60;
+  if(m<=2){y--;m+=12}
+  const A=Math.floor(y/100),B=2-A+Math.floor(A/4);
+  const jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5-lng/360;
+  const D=jd-2451545,g=fix(357.529+0.98560028*D,360),q=fix(280.459+0.98564736*D,360);
+  const L=fix(q+1.915*sn(g)+0.020*sn(2*g),360),e=23.439-0.00000036*D;
+  const RA=fix(Math.atan2(cs(e)*sn(L),cs(L))/R/15,24),dec=Math.asin(sn(e)*sn(L))/R;
+  const dhuhr=fix(12-(q/15-RA),24)+tz-lng/15;
+  const ha=alt=>Math.acos((sn(alt)-sn(dec)*sn(lat))/(cs(dec)*cs(lat)))/R/15;
+  const asr=Math.atan(1/(1+Math.tan(Math.abs(lat-dec)*R)))/R;
+  return [dhuhr-ha(-fa),dhuhr-ha(-0.833),dhuhr+1/60,dhuhr+ha(asr),dhuhr+ha(-0.833),dhuhr+ha(-ia)];
+}
+const hm=h=>{if(!isFinite(h))return '—';const t=Math.round(h*60);return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+let TODAY=[];
+function drawPrayers(){
+  const v=VILLES[+villeS.value]||VILLES[0],mt=METH[+methS.value]||METH[0];
+  const now=new Date(),nowH=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600;
+  TODAY=prayerTimes(now,v[1],v[2],mt[1],mt[2]);
+  const tomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  const fajrT=prayerTimes(tomorrow,v[1],v[2],mt[1],mt[2])[0];
+  let ni=TODAY.findIndex((h,i)=>i!==1&&h>nowH),nextH,nextName;
+  if(ni<0){nextH=fajrT+24;nextName=PR[0];ni=-1}else{nextH=TODAY[ni];nextName=PR[ni]}
+  const mins=Math.max(0,Math.round((nextH-nowH)*60));
+  const cd=mins>=60?`dans ${Math.floor(mins/60)} h ${String(mins%60).padStart(2,'0')}`:`dans ${mins} min`;
+  $('#next').innerHTML=`Prochaine prière à ${esc(v[0])}<b>${nextName[0]} · ${hm(nextH%24)}</b><span class="ar">${nextName[1]}</span> <span class="cd">${cd}</span>`;
+  $('#dfr').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  try{$('#dhij').textContent=new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura-nu-arab',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
+  const cur=TODAY.reduce((c,h,i)=>i!==1&&h<=nowH?i:c,-1);
+  $('#pgrid').innerHTML=TODAY.map((h,i)=>`<div class="pc${i===cur?' cur':''}"><div>${PR[i][0]}</div><div class="t">${hm(h)}</div><div class="ar">${PR[i][1]}</div></div>`).join('');
+  $('#wa-pr').href=waLink(`Horaires de prière à ${v[0]} aujourd'hui :\n`+TODAY.map((h,i)=>`${PR[i][0]} : ${hm(h)}`).join('\n')+`\nProchaine : ${nextName[0]} à ${hm(nextH%24)}`);
+  const ven=$('#ven'),dow=now.getDay();
+  if(dow===5){ven.hidden=false;ven.innerHTML=`<div><b>C'est vendredi : on pense à notre grand-mère.</b>Faisons une dua pour elle aujourd'hui. <span class="ar">اللهم ارحمها واغفر لها</span></div><a class="wa" target="_blank" rel="noopener" href="${esc(waLink("C'est vendredi : n'oublions pas de faire une dua pour notre grand-mère. Allah yarhamha."))}">Rappeler la famille sur WhatsApp</a>`}
+  else{const n=(5-dow+7)%7;ven.hidden=false;ven.innerHTML=`<div class="note">Vendredi ${n===1?'demain':`dans ${n} jours`} : dua pour notre grand-mère.</div>`}
+  $('#day').innerHTML='<div class="bar"></div>'+TODAY.map((h,i)=>isFinite(h)?`<div class="pt ${i%2?'dn':'up'}" style="left:${h/24*100}%"><span>${PR[i][0].replace('Lever du soleil','Lever')}<br>${hm(h)}</span></div>`:'').join('')+`<div class="now" style="left:${nowH/24*100}%" title="Maintenant"></div>`;
+}
+drawPrayers();setInterval(drawPrayers,30000);
+
+/* ---------- devoirs & à faire ---------- */
+function quand(s,fait){const d=parseYmd(s),t=new Date();t.setHours(0,0,0,0);const diff=Math.round((d-t)/864e5);
+  if(diff===0)return "aujourd'hui";if(diff===1)return 'demain';
+  if(diff<0)return fait?d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'<span class="late">en retard</span>';
+  return d.toLocaleDateString('fr-FR',diff<7?{weekday:'long'}:{weekday:'short',day:'numeric',month:'short'})}
+function renderTaches(){
+  for(const type of ['devoir','todo']){
+    const el=$('#l-'+type);
+    if(!tasksLoaded)continue;
+    const items=TACHES.filter(t=>t.type===type).sort((a,b)=>(!!a.fait-!!b.fait)||(a.date||'9').localeCompare(b.date||'9')||(a.t||0)-(b.t||0));
+    el.innerHTML=items.length?items.map(t=>`<li class="${t.fait?'done':''}" data-id="${esc(t.id)}"><label><input type="checkbox"${t.fait?' checked':''}><span>${esc(t.titre)}</span></label><small>${[t.pour?'pour '+esc(t.pour):'',t.date?quand(t.date,t.fait):''].filter(Boolean).join(' · ')}</small><span class="acts"><a class="wa2" target="_blank" rel="noopener" title="Rappel WhatsApp" aria-label="Envoyer un rappel WhatsApp" href="${esc(waLink(`Rappel${t.pour?' pour '+t.pour:''} : ${t.titre}${t.date?' ('+parseYmd(t.date).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+')':''}`))}">WA</a><button type="button" class="del" aria-label="Supprimer">×</button></span></li>`).join('')
+      :`<li class="empty">${type==='devoir'?"Aucun devoir pour l'instant. Ajoute le premier !":"Rien à faire pour l'instant."}</li>`;
+  }
+  updateNames();
+}
+function updateNames(){const s=new Set(FAMILLE);for(const t of TACHES)t.pour&&s.add(t.pour);for(const m of MSG)!m.bot&&m.auteur&&s.add(m.auteur);
+  $('#noms').innerHTML=[...s].map(n=>`<option value="${esc(n)}"></option>`).join('')}
+for(const f of document.querySelectorAll('form.add'))f.addEventListener('submit',e=>{
+  e.preventDefault();if(!DB)return toast("Pas encore connecté : réessaie dans un instant.");
+  const fd=new FormData(f),titre=String(fd.get('titre')).trim();if(!titre)return;
+  DB.doc('taches/'+uid()).set({type:f.dataset.type,titre,pour:String(fd.get('pour')).trim(),date:String(fd.get('date')||''),fait:false,par:me(),t:Date.now()}).catch(()=>toast("L'ajout n'a pas marché."));
+  f.reset();f.querySelector('input').focus();
+});
+for(const id of ['#l-devoir','#l-todo'])$(id).addEventListener('click',e=>{
+  const li=e.target.closest('li[data-id]');if(!li||!DB)return;const tid=li.dataset.id;
+  if(e.target.matches('input[type=checkbox]'))DB.doc('taches/'+tid).update({fait:e.target.checked});
+  else if(e.target.closest('.del')){const old=TACHES.find(t=>t.id===tid);if(!old)return;const {id:_,...data}=old;
+    DB.doc('taches/'+tid).delete().then(()=>toast('Supprimé : '+old.titre,()=>DB.doc('taches/'+tid).set(data)))}
+});
+
+/* ---------- progression ---------- */
+const SOURATES=[[1,'Al-Fatiha','الفاتحة',7],[114,'An-Nas','الناس',6],[113,'Al-Falaq','الفلق',5],[112,'Al-Ikhlas','الإخلاص',4],[111,'Al-Masad','المسد',5],[110,'An-Nasr','النصر',3],[109,'Al-Kafirun','الكافرون',6],[108,'Al-Kawthar','الكوثر',3],[107,"Al-Ma'un",'الماعون',7],[106,'Quraych','قريش',4],[105,'Al-Fil','الفيل',5],[104,'Al-Humaza','الهمزة',9],[103,"Al-'Asr",'العصر',3],[102,'At-Takathur','التكاثر',8],[101,"Al-Qari'a",'القارعة',11],[100,"Al-'Adiyat",'العاديات',11],[99,'Az-Zalzala','الزلزلة',8],[98,'Al-Bayyina','البينة',8],[97,'Al-Qadr','القدر',5],[96,"Al-'Alaq",'العلق',19],[95,'At-Tin','التين',8],[94,'Ach-Charh','الشرح',8],[93,'Ad-Duha','الضحى',11],[92,'Al-Layl','الليل',21],[91,'Ach-Chams','الشمس',15],[90,'Al-Balad','البلد',20],[89,'Al-Fajr','الفجر',30],[88,'Al-Ghachiya','الغاشية',26],[87,"Al-A'la",'الأعلى',19],[86,'At-Tariq','الطارق',17],[85,'Al-Buruj','البروج',22],[84,'Al-Inchiqaq','الانشقاق',25],[83,'Al-Mutaffifin','المطففين',36],[82,'Al-Infitar','الانفطار',19],[81,'At-Takwir','التكوير',29],[80,"'Abasa",'عبس',42],[79,"An-Nazi'at",'النازعات',46],[78,"An-Naba'",'النبأ',40]];
+const ARABE=["Les 28 lettres de l'alphabet","Les formes des lettres (début, milieu, fin)","Les voyelles courtes : fatha, kasra, damma","Soukoun, chadda et tanwin","Les voyelles longues (alif, waw, ya)","Lire des mots simples","Lire des phrases courtes","50 mots du quotidien","Se présenter en arabe","Écrire une petite phrase"];
+const IA=["Poser une question claire à Claude","Donner du contexte et un exemple","Demander une explication pas à pas","Vérifier une réponse de l'IA","Créer un quiz avec Claude","Comprendre en gros comment une IA apprend","Utiliser l'IA pour réviser, pas pour tricher","Construire une petite appli avec Claude"];
+const ETATS=['à apprendre','en cours','acquis'];
+const rythme=$('#rythme');rythme.value=ls.get('rythme','3');rythme.addEventListener('change',()=>{ls.set('rythme',rythme.value);renderProg()});
+const slug=s=>encodeURIComponent(s.toLowerCase()).replace(/[^a-z0-9]/g,'_').slice(0,40);
+const etat=k=>PROG[me()+'|'+k]||0;
+function track(el,items,key,label){$(el).innerHTML=items.map((x,i)=>{const k=key(x,i),e=etat(k);return `<button type="button" class="it" data-k="${k}" data-e="${e}">${label(x)}<em>${ETATS[e]}</em></button>`}).join('')}
+function stat(items,key){const n=items.filter((x,i)=>etat(key(x,i))===2).length;return [n,Math.round(n/items.length*100)]}
+function renderProg(){
+  $('#pqui').textContent=nomIn.value||'toi (choisis ton prénom en haut)';
+  const sk=x=>'s'+x[0],ak=(x,i)=>'ar'+i,ik=(x,i)=>'ia'+i;
+  track('#coran',SOURATES,sk,x=>`<span><b>${x[1]}</b><small class="note">${x[3]} versets</small></span><span class="ar">${x[2]}</span>`);
+  track('#arabe',ARABE,ak,x=>`<span>${esc(x)}</span>`);
+  track('#ia',IA,ik,x=>`<span>${esc(x)}</span>`);
+  const acq=SOURATES.filter(x=>etat(sk(x))===2),vt=SOURATES.reduce((a,x)=>a+x[3],0),va=acq.reduce((a,x)=>a+x[3],0);
+  $('#cstat').textContent=`${acq.length} sourates sur ${SOURATES.length} acquises · ${va} versets sur ${vt}`;$('#cm').style.width=(va/vt*100)+'%';
+  const [an,ap]=stat(ARABE,ak),[inn,ip]=stat(IA,ik);
+  $('#astat').textContent=`${an} étapes sur ${ARABE.length} acquises`;$('#am').style.width=ap+'%';
+  $('#istat').textContent=`${inn} étapes sur ${IA.length} acquises`;$('#im').style.width=ip+'%';
+  const nxt=SOURATES.find(x=>etat(sk(x))!==2),r=+rythme.value;
+  const rev=acq.length?acq[Math.floor(Date.now()/864e5)%acq.length]:null;
+  const nA=ARABE.find((x,i)=>etat(ak(x,i))!==2),nI=IA.find((x,i)=>etat(ik(x,i))!==2);
+  $('#today').innerHTML=
+    `<div><small>À apprendre aujourd'hui</small><b>${nxt?nxt[1]+` · ${Math.min(r,nxt[3])} versets`:'Juz\' \'Amma terminé, bravo !'}</b>${nxt?`<span class="ar">${nxt[2]}</span><small>Environ ${Math.ceil(nxt[3]/r)} jours pour toute la sourate</small>`:''}</div>`+
+    `<div><small>À réviser aujourd'hui</small><b>${rev?rev[1]:'Al-Fatiha'}</b><span class="ar">${rev?rev[2]:'الفاتحة'}</span></div>`+
+    `<div><small>Prochaine étape en arabe</small><b>${esc(nA||'Tout est acquis !')}</b></div>`+
+    `<div><small>Prochaine étape en IA</small><b>${esc(nI||'Tout est acquis !')}</b></div>`;
+}
+for(const id of ['#coran','#arabe','#ia'])$(id).addEventListener('click',e=>{
+  const b=e.target.closest('.it');if(!b)return;if(!DB)return toast("Pas encore connecté : réessaie dans un instant.");
+  const k=b.dataset.k,n=(etat(k)+1)%3;PROG[me()+'|'+k]=n;renderProg();
+  DB.doc('progres/'+slug(me())+'--'+k).set({qui:me(),cle:k,etat:n,t:Date.now()});
+});
+renderProg();
+
+/* ---------- jeux ---------- */
+const BANK={
+ 'Maths':[['7 × 8 = ?',['54','56','64','48'],1,'7 × 8 = 56.'],['125 + 75 = ?',['200','190','210','175'],0,'125 + 75 = 200.'],['La moitié de 90 ?',['40','45','50','35'],1,'90 ÷ 2 = 45.'],['12 × 12 = ?',['124','144','132','122'],1,'12 × 12 = 144.'],['Combien de minutes dans 2 heures ?',['100','120','90','200'],1,'1 heure = 60 minutes, donc 2 heures = 120.'],['100 − 37 = ?',['73','63','67','53'],1,'100 − 37 = 63.'],['9 × 6 = ?',['54','56','45','63'],0,'9 × 6 = 54.'],['Combien de côtés a un hexagone ?',['5','6','7','8'],1,'Hexa veut dire six.']],
+ 'Arabe':[["Combien de lettres dans l'alphabet arabe ?",['26','28','29','30'],1,"L'alphabet arabe a 28 lettres."],["Dans quel sens écrit-on l'arabe ?",['De droite à gauche','De gauche à droite','De haut en bas','Dans les deux sens'],0,"L'arabe s'écrit de droite à gauche."],["Quelle est la première lettre de l'alphabet ?",['ب Ba','ا Alif','ت Ta','ج Jim'],1,"La première lettre est ا (alif)."],['Que veut dire « شكرا » (choukran) ?',['Bonjour','Merci','Au revoir','Pardon'],1,'شكرا veut dire merci.'],['Que veut dire « كتاب » (kitab) ?',['Livre','Stylo','Maison','École'],0,'كتاب veut dire livre.'],['Que veut dire « بيت » (bayt) ?',['Maison','Porte','Jardin','Chambre'],0,'بيت veut dire maison.'],['Quelle voyelle courte donne le son « a » ?',['La kasra','La damma','La fatha','Le soukoun'],2,'La fatha (le petit trait au-dessus) donne le son « a ».']],
+ 'Coran et islam':[['Combien de sourates dans le Coran ?',['99','110','114','120'],2,'Le Coran compte 114 sourates.'],['Quelle est la première sourate du Coran ?',['Al-Baqara','Al-Fatiha','An-Nas','Al-Ikhlas'],1,'Al-Fatiha, « l\'Ouverture ».'],['Combien de prières obligatoires par jour ?',['3','4','5','6'],2,'Fajr, Dhuhr, Asr, Maghrib et Isha.'],['Quelle est la dernière sourate du Coran ?',['An-Nas','Al-Falaq','Al-Kawthar','Al-Fatiha'],0,'An-Nas est la 114e sourate.'],['Pendant quel mois jeûne-t-on ?',['Chawwal','Ramadan','Rajab','Muharram'],1,'On jeûne pendant le mois de Ramadan.'],['Quelle est la plus courte sourate ?',['Al-Ikhlas','Al-Kawthar','An-Nasr','Al-Asr'],1,'Al-Kawthar n\'a que 3 courts versets.'],['Combien de versets dans Al-Fatiha ?',['5','6','7','8'],2,'Al-Fatiha a 7 versets.']],
+ 'Français':[['Quel est le pluriel de « cheval » ?',['chevals','chevaux','chevaus','chevales'],1,'Un cheval, des chevaux.'],['Quel mot est un verbe ?',['maison','courir','rapide','bleu'],1,'« Courir » est une action : c\'est un verbe.'],['Un synonyme de « content » ?',['triste','heureux','fatigué','fâché'],1,'Content et heureux veulent dire presque la même chose.'],['« Ils ___ à l\'école. »',['va','vont','allons','allez'],1,'Ils vont : verbe aller à la 3e personne du pluriel.'],['Le contraire de « grand » ?',['gros','petit','haut','long'],1,'Le contraire de grand est petit.'],['Quel mot est un adjectif ?',['joli','manger','vite','table'],0,'« Joli » décrit quelque chose : c\'est un adjectif.']],
+ 'Culture générale':[['Quelle est la capitale de la Tunisie ?',['Sfax','Sousse','Tunis','Bizerte'],2,'La capitale est Tunis.'],['Quelle planète est la plus proche du Soleil ?',['Vénus','Mercure','Mars','Terre'],1,'Mercure est la plus proche.'],['Combien de pattes a une araignée ?',['6','8','10','4'],1,'Les araignées ont 8 pattes.'],['Quel est le plus grand océan ?',['Atlantique','Indien','Pacifique','Arctique'],2,'L\'océan Pacifique est le plus grand.'],['Quelle est la capitale de la France ?',['Lyon','Paris','Marseille','Nice'],1,'La capitale est Paris.'],['Combien de jours dans une année normale ?',['360','365','366','350'],1,'365 jours, et 366 les années bissextiles.']],
+ 'Sciences':[["À quelle température l'eau gèle-t-elle ?",['0 °C','10 °C','100 °C','−10 °C'],0,"L'eau gèle à 0 °C."],['Quel organe fait circuler le sang ?',['Les poumons','Le cœur','Le foie','L\'estomac'],1,'Le cœur pompe le sang.'],['De quoi les plantes ont-elles besoin pour fabriquer leur nourriture ?',['De lumière','De sel','De sucre','De bruit'],0,'Grâce à la lumière, c\'est la photosynthèse.'],['Quel animal est un mammifère ?',['Le requin','La baleine','Le crocodile','Le pingouin'],1,'La baleine allaite ses petits : c\'est un mammifère.'],['Quel gaz respirons-nous pour vivre ?',["L'oxygène",'Le gaz carbonique','L\'hélium','La vapeur'],0,'Nous avons besoin d\'oxygène.']]
+};
+let G=null,SCORES={};
+const gp=new Set();
+$('#gplayers').innerHTML=FAMILLE.map(n=>`<button type="button" aria-pressed="false" data-n="${n}">${n}</button>`).join('');
+$('#gplayers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.n;gp.has(n)?gp.delete(n):gp.add(n);b.setAttribute('aria-pressed',gp.has(n))});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function bankQs(theme,nb){const pool=shuffle(BANK[theme]||BANK['Culture générale']);const out=[];while(out.length<nb)out.push(...pool);return out.slice(0,nb).map(([q,c,b,x])=>({q,choix:c,bonne:b,explication:x}))}
+const EXTRA={
+ 'Arabe':[['Que veut dire « ماء » (ma\') ?',['Lait','Eau','Pain','Feu'],1,'ماء veut dire eau.'],['Que veut dire « أم » (oumm) ?',['Père','Frère','Mère','Sœur'],2,'أم veut dire mère.'],['Que veut dire « أب » (ab) ?',['Père','Oncle','Grand-père','Fils'],0,'أب veut dire père.'],['Comment dit-on « bonjour » le matin ?',['صباح الخير (sabah al-khayr)','مساء الخير (massa al-khayr)','تصبح على خير (tousbih \'ala khayr)','مع السلامة (ma\'a salama)'],0,'صباح الخير se dit le matin.'],['Que veut dire « مع السلامة » (ma\'a salama) ?',['Merci','Au revoir','Bienvenue','S\'il te plaît'],1,'مع السلامة veut dire au revoir.']],
+ 'Coran et islam':[['Quel ange a apporté la révélation au Prophète ﷺ ?',['Mikaïl','Jibril','Israfil','Malik'],1,'C\'est l\'ange Jibril (Gabriel).'],['Dans quelle ville est né le Prophète ﷺ ?',['Médine','La Mecque','Jérusalem','Taïf'],1,'Il est né à La Mecque.'],['Combien y a-t-il de piliers de l\'islam ?',['3','4','5','6'],2,'Il y a 5 piliers de l\'islam.'],['Quelle prière fait-on au coucher du soleil ?',['Asr','Maghrib','Isha','Dhuhr'],1,'Maghrib est la prière du coucher du soleil.'],['Quel prophète a construit l\'arche ?',['Moussa (Moïse)','Nouh (Noé)','Ibrahim (Abraham)','Youssouf (Joseph)'],1,'C\'est Nouh (Noé).']],
+ 'Français':[['Quel est le féminin de « acteur » ?',['acteuse','actrice','acteure','actrise'],1,'Un acteur, une actrice.'],['Combien de syllabes dans « éléphant » ?',['2','3','4','5'],1,'é-lé-phant : 3 syllabes.'],['Quel mot est bien écrit ?',['aujourd\'hui','aujourdhui','aujour\'dhui','ojourd\'hui'],0,'On écrit aujourd\'hui.'],['« Nous ___ contents. »',['sommes','sont','êtes','suis'],0,'Nous sommes : verbe être.'],['Quel est le pluriel de « journal » ?',['journals','journaux','journales','journaus'],1,'Un journal, des journaux.']],
+ 'Culture générale':[['Quel est le plus grand animal du monde ?',['L\'éléphant','La baleine bleue','La girafe','Le requin blanc'],1,'La baleine bleue est le plus grand animal.'],['Sur quel continent se trouve la Tunisie ?',['Asie','Europe','Afrique','Amérique'],2,'La Tunisie est en Afrique du Nord.'],['Quelle mer borde la Tunisie ?',['La mer Rouge','La mer Méditerranée','La mer Noire','La mer du Nord'],1,'La Tunisie est au bord de la Méditerranée.'],['Combien de couleurs dans un arc-en-ciel ?',['5','6','7','8'],2,'On compte 7 couleurs.'],['Quel est le plus long fleuve d\'Afrique ?',['Le Congo','Le Niger','Le Nil','Le Zambèze'],2,'Le Nil est le plus long fleuve d\'Afrique.']],
+ 'Sciences':[['Combien d\'os environ dans le corps d\'un adulte ?',['106','206','306','406'],1,'Environ 206 os.'],['Sur quelle planète vivons-nous ?',['Mars','Vénus','La Terre','Jupiter'],2,'Nous vivons sur la Terre.'],['À quelle température l\'eau bout-elle ?',['50 °C','80 °C','100 °C','150 °C'],2,'Au niveau de la mer, l\'eau bout à 100 °C.'],['Qu\'est-ce qui tourne autour de la Terre ?',['Le Soleil','La Lune','Mars','Les étoiles'],1,'La Lune tourne autour de la Terre.'],['Combien de dents de lait a un enfant ?',['10','20','28','32'],1,'Un enfant a 20 dents de lait.']]
+};
+for(const k in EXTRA)BANK[k].push(...EXTRA[k]);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function mathQ(level){
+  let a,b,op,r;const k=rnd(0,2);
+  if(level==='facile'){if(k===0){a=rnd(1,10);b=rnd(1,10);op='+';r=a+b}else if(k===1){a=rnd(5,20);b=rnd(1,a);op='−';r=a-b}else{a=rnd(1,5);b=rnd(1,5);op='×';r=a*b}}
+  else if(level==='moyen'){if(k===0){a=rnd(2,10);b=rnd(2,10);op='×';r=a*b}else if(k===1){a=rnd(20,99);b=rnd(10,99);op='+';r=a+b}else{b=rnd(2,10);r=rnd(2,10);a=b*r;op='÷'}}
+  else{if(k===0){a=rnd(11,15);b=rnd(3,12);op='×';r=a*b}else if(k===1){a=rnd(200,999);b=rnd(100,a);op='−';r=a-b}else{b=rnd(3,12);r=rnd(6,15);a=b*r;op='÷'}}
+  const set=new Set([r]),d=[1,2,3,10,-1,-2,-3,-10];
+  while(set.size<4){const c=r+d[rnd(0,d.length-1)]*(Math.random()<.3?2:1);if(c>=0)set.add(c)}
+  const choix=shuffle([...set]).map(String);
+  return {q:`${a} ${op} ${b} = ?`,choix,bonne:choix.indexOf(String(r)),explication:`${a} ${op} ${b} = ${r}.`};
+}
+async function getQs(theme,level,nb){
+  if(theme==='Maths'){const out=[],seen=new Set();let n=0;while(out.length<nb&&n++<300){const q=mathQ(level);if(!seen.has(q.q)){seen.add(q.q);out.push(q)}}return out}
+  return bankQs(theme,Math.min(nb,(BANK[theme]||BANK['Culture générale']).length));
+}
+$('#gstart').addEventListener('click',async()=>{
+  const players=gp.size?[...gp]:[me()];
+  const theme=$('#gtheme').value,level=$('#glevel').value,nb=+$('#gnb').value;
+  const box=$('#gplay');box.hidden=false;box.innerHTML='<p class="q">Je prépare les questions…</p>';$('#gstart').disabled=true;
+  const qs=await getQs(theme,level,nb);$('#gstart').disabled=false;
+  G={players,qs,i:0,pts:Object.fromEntries(players.map(p=>[p,0])),answered:false,theme};
+  $('#gset').hidden=true;drawQ();box.scrollIntoView({block:'start'});
+});
+function scoreLine(){return `<div class="sc">${G.players.map(p=>`<span>${esc(p)} : <b>${G.pts[p]}</b></span>`).join('')}</div>`}
+function drawQ(){
+  const q=G.qs[G.i],p=G.players[G.i%G.players.length];
+  $('#gplay').innerHTML=`<div class="turn">Question ${G.i+1} sur ${G.qs.length} · ${esc(G.theme)} · au tour de <b>${esc(p)}</b></div><p class="q">${esc(q.q)}</p><div class="ch">${q.choix.map((c,k)=>`<button type="button" data-k="${k}">${esc(c)}</button>`).join('')}</div><div id="gfb"></div>${scoreLine()}`;
+  G.answered=false;
+}
+$('#gplay').addEventListener('click',e=>{
+  if(!G)return;const b=e.target.closest('button');if(!b)return;
+  if(b.id==='gnext'){G.i++;G.i<G.qs.length?drawQ():endGame();return}
+  if(b.id==='gagain'){G=null;$('#gplay').hidden=true;$('#gset').hidden=false;return}
+  if(G.answered||b.dataset.k===undefined)return;
+  G.answered=true;const q=G.qs[G.i],p=G.players[G.i%G.players.length],k=+b.dataset.k,good=k===q.bonne;
+  if(good)G.pts[p]++;
+  for(const x of document.querySelectorAll('#gplay .ch button')){const kk=+x.dataset.k;if(kk===q.bonne)x.classList.add('ok');else if(kk===k)x.classList.add('ko');x.disabled=true}
+  $('#gfb').innerHTML=`<p class="expl"><b>${good?'Bravo '+esc(p)+' !':'Pas tout à fait.'}</b> ${esc(q.explication||'')}</p><button type="button" id="gnext" style="margin-top:12px">${G.i+1<G.qs.length?'Question suivante':'Voir les résultats'}</button>`;
+  $('#gplay .sc').outerHTML=scoreLine();
+});
+function endGame(){
+  const best=Math.max(...G.players.map(p=>G.pts[p])),win=G.players.filter(p=>G.pts[p]===best);
+  $('#gplay').innerHTML=`<p class="q">${G.players.length>1?(win.length>1?'Égalité entre '+win.map(esc).join(' et '):'Bravo '+esc(win[0])+', tu gagnes !'):`Tu as ${best} bonne${best>1?'s':''} réponse${best>1?'s':''} sur ${G.qs.length} !`}</p>${scoreLine()}<button type="button" id="gagain" style="margin-top:14px">Rejouer</button>`;
+  if(DB)for(const p of G.players){const s=SCORES[p]||{points:0,parties:0};DB.doc('scores/'+slug(p)).set({nom:p,points:(s.points||0)+G.pts[p],parties:(s.parties||0)+1,t:Date.now()})}
+}
+function renderBoard(){const rows=Object.values(SCORES).sort((a,b)=>b.points-a.points);
+  $('#board').innerHTML=rows.length?rows.map((r,i)=>`<li><b>${i+1}</b><span>${esc(r.nom)} <small class="note">· ${r.parties||0} partie${(r.parties||0)>1?'s':''}</small></span><b>${r.points|0} pts</b></li>`).join(''):'<li><span></span><span class="note">Pas encore de points. Jouez une partie !</span><b></b></li>'}
+
+/* ---------- discussion ---------- */
+const heure=t=>{const d=new Date(t),td=new Date();return d.toDateString()===td.toDateString()?d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+let pending=null;
+function renderMsg(){
+  if(!msgLoaded)return;const el=$('#msgs');
+  const rows=MSG.map(m=>`<li class="${m.bot?'bot':m.auteur===me()?'me':''}"><b>${esc(m.auteur)}</b><p>${esc(m.texte)}</p><time>${heure(m.t)}</time></li>`);
+  if(pending!==null)rows.push(`<li class="bot"><b>Assistant</b><p id="pend">${esc(pending||'Je réfléchis…')}</p></li>`);
+  el.innerHTML=rows.join('')||'<li class="empty">Pas encore de message. Dis bonjour à ta famille !</li>';
+  el.scrollTop=el.scrollHeight;updateNames();
+}
+function post(texte,extra){return DB.doc('messages/'+uid()).set({auteur:me(),texte,t:Date.now(),...extra})}
+$('#send').addEventListener('submit',e=>{e.preventDefault();const v=$('#txt').value.trim();if(!v)return;if(!DB)return toast("Pas encore connecté : réessaie dans un instant.");post(v);$('#txt').value=''});
+
+
+
+/* ---------- connexion Firebase ---------- */
+const app=initializeApp({apiKey:"AIzaSyD6ZftSc9H37tCJXFSBa_OcumdPA33QfB4",authDomain:"they-home.firebaseapp.com",projectId:"they-home",storageBucket:"they-home.firebasestorage.app",messagingSenderId:"627642091996",appId:"1:627642091996:web:6ad0cf8b61b467093fa719"});
+const auth=getAuth(app),fs=getFirestore(app);
+const api={doc:p=>{const r=doc(fs,p);return{set:d=>setDoc(r,d),update:d=>updateDoc(r,d),delete:()=>deleteDoc(r)}}};
+let unsubs=[];
+const refused=e=>{if(e&&e.code==='permission-denied')toast("Accès refusé : ce compte n'est pas autorisé dans les règles Firebase.")};
+function start(){
+  DB=api;
+  const slow=setTimeout(()=>{if(!tasksLoaded){for(const id of ['#l-devoir','#l-todo'])$(id).innerHTML='<li class="empty">La connexion est lente… les listes vont arriver.</li>'}},10000);
+  unsubs=[
+    onSnapshot(collection(fs,'taches'),s=>{clearTimeout(slow);tasksLoaded=true;TACHES=s.docs.map(d=>({...d.data(),id:d.id}));renderTaches()},e=>{clearTimeout(slow);tasksLoaded=true;renderTaches();refused(e)}),
+    onSnapshot(query(collection(fs,'messages'),orderBy('t','desc'),limit(100)),s=>{msgLoaded=true;MSG=s.docs.map(d=>({...d.data(),id:d.id})).reverse();renderMsg()},e=>{msgLoaded=true;renderMsg();refused(e)}),
+    onSnapshot(collection(fs,'scores'),s=>{const o={};for(const d of s.docs){const x=d.data();if(x.nom)o[x.nom]=x}SCORES=o;renderBoard()},refused),
+    onSnapshot(collection(fs,'progres'),s=>{const p={};for(const d of s.docs){const x=d.data();p[x.qui+'|'+x.cle]=x.etat}PROG=p;renderProg()},refused)
+  ];
+}
+function stop(){for(const u of unsubs)u();unsubs=[];DB=null}
+onAuthStateChanged(auth,u=>{$('#login').hidden=!!u;if(u){if(!unsubs.length)start()}else stop()});
+$('#lf').addEventListener('submit',async e=>{
+  e.preventDefault();$('#lerr').textContent='';const b=$('#lf button');b.disabled=true;
+  try{await signInWithEmailAndPassword(auth,$('#le').value.trim(),$('#lp').value);$('#lp').value=''}
+  catch(err){const c=(err&&err.code)||'';$('#lerr').textContent=/invalid|wrong|not-found/.test(c)?'Adresse ou mot de passe incorrect.':c==='auth/too-many-requests'?"Trop d'essais : attends quelques minutes.":'Connexion impossible. Vérifie Internet.'}
+  b.disabled=false;
+});
+$('#logout').addEventListener('click',()=>signOut(auth));
+addEventListener('offline',()=>$('#off').hidden=false);addEventListener('online',()=>$('#off').hidden=true);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
